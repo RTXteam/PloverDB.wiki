@@ -1,4 +1,4 @@
-## To restart our Plover instance when ITRB's Plover is down
+## To start our Plover instance when ITRB's Plover is down
 
 _(Note: This example is for KG2.7.4, but the steps should be the same for future 'production' KG2 versions.)_
 
