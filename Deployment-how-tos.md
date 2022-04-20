@@ -39,11 +39,11 @@ Then, in `config_local.json`, replace every instance of `https://kg2cploverdb.ci
 
 **To update the `kg2beta` endpoint's config file**:
 
-First update the master copy of `configv2.json`:
+First update the master copy of `configv2.json` by logging onto the proper ec2 instance:
 ```
 ssh araxconfig@araxconfig.rtx.ai
 ```
-Then change every instance of `https://kg2cploverdb.ci.transltr.io` --> `http://kg2-7-4cplover.rtx.ai:9990` in the `configv2.json` in the home directory. (Note that it's good practice to save a copy of `configv2.json` before you start editing it.)
+And then changing every instance of `https://kg2cploverdb.ci.transltr.io` --> `http://kg2-7-4cplover.rtx.ai:9990` in the `configv2.json` in the home directory. (Note that it's good practice to save a copy of `configv2.json` before you start editing it.)
 
 Now force `kg2beta` to download the updated copy of `configv2.json`:
 ```
