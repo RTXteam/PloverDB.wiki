@@ -6,6 +6,10 @@ Start the `kg2cplover.rtx.ai` ec2 instance and run the following:
 ```
 ssh ubuntu@kg2cplover.rtx.ai
 cd PloverDB/
+sudo docker start plovercontainer2-7-4
+```
+If the above gave some sort of error, instead try this:
+```
 sudo docker stop plovercontainer2-7-4
 sudo docker rm plovercontainer2-7-4
 sudo docker run -d --name plovercontainer2-7-4 -p 9990:80 ploverimage2-7-4
