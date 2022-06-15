@@ -21,7 +21,7 @@ This will take up to around 40 minutes. After it's done, run:
 ```
 sudo docker run -d --name plovercontainer2-7-6 -p 9990:80 ploverimage2-7-6
 ```
-Now verify this new Plover instance is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
+Wait about 6 minutes for the container to start up and then verify it's working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
 ```
 cd PloverDB/
 pytest -v test/test.py --endpoint http://kg2cplover.rtx.ai:9990
