@@ -26,7 +26,7 @@ Wait about 6 minutes for the container to start up and then verify it's working 
 cd PloverDB/
 pytest -v test/test.py --endpoint http://kg2cplover.rtx.ai:9990
 ```
-Note that sometimes tests need to be updated due to changes in the KG2 version, though the majority of tests should pass (adjust the pinned curies of those that do not pass).
+Note that sometimes tests need to be updated due to changes in the KG2 version, though the majority of tests should pass. For any failing tests, ensure they're failing due to expected topological changes in the new KG2 version; if so, tweak them to get them passing again (via adjusting pinned curies, predicates, or whatever makes sense).
 
 ## To start our Plover instance when ITRB's Plover is down
 
