@@ -1,6 +1,36 @@
+## To build Plover from new KG2 version
+
+_(Note: This example is for KG2.7.6, but the steps should be the same for future KG2 versions.)_
+
+First update the default KG2 version in the `newkg2version` branch like so:
+```
+git fetch
+git checkout newkg2version
+```
+In `app/kg_config.json`, change `"kg2c_lite_2.7.5.json.gz"` to `"kg2c_lite_2.7.6.json.gz"`, or whatever exactly the new KG2c JSON file is called in the [translator-lfs-artifacts repo](https://github.com/ncats/translator-lfs-artifacts/tree/main/files). Push this change to the `newkg2version` branch.
+
+Then start the `kg2cplover.rtx.ai` ec2 instance and run the following:
+```
+ssh ubuntu@kg2cplover.rtx.ai
+cd PloverDB/
+git checkout newkg2version
+git pull origin newkg2version
+sudo docker build -t ploverimage2-7-6 .
+```
+This will take up to around 40 minutes. After it's done, run:
+```
+sudo docker run -d --name plovercontainer2-7-6 -p 9990:80 ploverimage2-7-6
+```
+Now verify this new Plover instance is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
+```
+cd PloverDB/
+pytest -v test/test.py --endpoint http://kg2cplover.rtx.ai:9990
+```
+Note that sometimes tests need to be updated due to changes in the KG2 version, though the majority of tests should pass (adjust the pinned curies of those that do not pass).
+
 ## To start our Plover instance when ITRB's Plover is down
 
-_(Note: This example is for KG2.7.4, but the steps should be the same for future 'production' KG2 versions.)_
+_(Note: This example is for KG2.7.4, but the steps should be the same for future KG2 versions.)_
 
 Start the `kg2cplover.rtx.ai` ec2 instance and run the following:
 ```
