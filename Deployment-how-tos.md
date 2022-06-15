@@ -1,6 +1,6 @@
 ## To build Plover from new KG2 version
 
-_(Note: This example is for KG2.7.6, but the steps should be the same for future KG2 versions.)_
+_(Note: This example is for KG2.7.6, but the steps should be analogous for future KG2 versions.)_
 
 First update the default KG2 version in the `newkg2version` branch like so:
 ```
@@ -30,7 +30,7 @@ Note that sometimes tests need to be updated due to changes in the KG2 version, 
 
 ## To start our Plover instance when ITRB's Plover is down
 
-_(Note: This example is for KG2.7.4, but the steps should be the same for future KG2 versions.)_
+_(Note: This example is for KG2.7.4, but the steps should be analogous for future KG2 versions.)_
 
 Start the `kg2cplover.rtx.ai` ec2 instance and run the following:
 ```
