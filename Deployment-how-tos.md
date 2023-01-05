@@ -58,27 +58,10 @@ spawned uWSGI worker 1 (pid: 14, cores: 1)
 spawned uWSGI worker 2 (pid: 15, cores: 1)
 running "unix_signal:15 gracefully_kill_them_all" (master-start)...
 ```
-In the meantime, you can get the modified config files ready for the `kg2` and `kg2beta` endpoints (on `arax.ncats.io`); you need versions of them that point to this Plover instead of the ITRB Plover.
+While you're waiting for the above command to finish, you can point the ARAX code to this Plover instead of the ITRB Plover:
 
-**To update the `kg2` endpoint's config file**:
-```
-ssh username@arax.ncats.io
-cd /translator/data/orangeboard/kg2/RTX/code
-```
-Then, in `config_local.json`, replace every instance of `https://kg2cploverdb.ci.transltr.io` with `http://kg2-7-4cplover.rtx.ai:9990`. (You may want to save a copy of `config_local.json` before editing it.)
+1. Change all three Plover URLs in the "plover" slot of `RTX/code/config_dbs.json` to this Plover endpoint (http://kg2-7-4cplover.rtx.ai:9990)
+2. Push that change to `master`
+3. Roll `master` out to the `/kg2` and `/kg2beta` endpoints on arax.ncats.io
 
-**To update the `kg2beta` endpoint's config file**:
-
-First update the master copy of `configv2.json` by logging onto the proper ec2 instance:
-```
-ssh araxconfig@araxconfig.rtx.ai
-```
-And then changing every instance of `https://kg2cploverdb.ci.transltr.io` --> `http://kg2-7-4cplover.rtx.ai:9990` in the `configv2.json` in the home directory. (Note that it's good practice to save a copy of `configv2.json` before you start editing it.)
-
-Now force `kg2beta` to download the updated copy of `configv2.json`:
-```
-ssh username@arax.ncats.io
-cd /translator/data/orangeboard/kg2beta/RTX/code
-rm configv2.json
-```
-At this point, if Plover has finished loading indexes, `kg2` and `kg2beta` should be running normally again.
+At this point, once Plover has finished loading indexes, `/kg2` and `/kg2beta` should be running normally again.
