@@ -42,7 +42,7 @@ At this point, once Plover has finished loading indexes, `/kg2` and `/kg2beta` s
 
 _(Note: This example is for KG2.8.2, but the steps should be analogous for future KG2 versions.)_
 
-First create a new branch in your clone of the PloverDB repo for this KG2 version - we'll name ours `kg2.8.2c` for this example:
+First create a new branch in the PloverDB repo for this KG2 version - we'll name ours `kg2.8.2c` for this example:
 ```
 git checkout -b kg2.8.2c
 ```
