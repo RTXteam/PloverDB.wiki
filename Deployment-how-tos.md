@@ -52,7 +52,7 @@ Then update the default KG2 version in our new branch:
 1. Commit and push this change to your branch
 1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
 
-Then start the `kg2cplover.rtx.ai` ec2 instance and run the following (with your branch name subbed in):
+Then start the `kg2cplover.rtx.ai` ec2 instance and run the following (with your branch name/version number subbed in):
 ```
 ssh ubuntu@kg2cplover.rtx.ai
 cd PloverDB/
