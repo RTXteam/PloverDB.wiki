@@ -69,4 +69,4 @@ pytest -v test/test.py --endpoint http://kg2cplover.rtx.ai:9990
 ```
 Note that sometimes tests need to be updated due to changes in the new KG2 version, though the majority of tests should pass. For any failing tests, ensure they're failing due to expected topological changes in the new KG2 version; if so, tweak them to get them passing again (via adjusting pinned curies, predicates, or whatever makes sense).
 
-When we're ready for the ITRB CI Plover instance to be running this new KG2 version, merge your branch into `main`. This should automatically deploy to the ITRB CI Plover. Ping Kanna to update the ITRB Test and Prod Plovers.
+When we're ready for the ITRB CI Plover instance to be running this new KG2 version, merge your branch into `main`. This should automatically deploy to the ITRB CI Plover. Ping Kanna and/or Pouyan in Slack to update the ITRB Test and Prod Plovers.
