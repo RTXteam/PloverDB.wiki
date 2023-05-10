@@ -62,7 +62,7 @@ bash -x run.sh ploverimage2.8.2 plovercontainer2.8.2 "sudo docker"
 ```
 The build will take around 50 minutes to finish. 
 
-After it's done, verify it's working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
+After it's done, verify the new Plover service is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
 ```
 cd PloverDB/
 pytest -v test/test.py --endpoint http://kg2cplover.rtx.ai:9990
