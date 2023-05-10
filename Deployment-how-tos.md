@@ -50,6 +50,7 @@ git checkout -b kg2.8.2c
 Then update the default KG2 version in our new branch:
 1. In `app/kg_config.json`, change `"kg2c_lite_2.8.0.json.gz"` to `"kg2c_lite_2.8.2.json.gz"`, or whatever exactly the new KG2c JSON file is called in the [translator-lfs-artifacts repo](https://github.com/ncats/translator-lfs-artifacts/tree/main/files).
 1. Commit and push this change to your branch
+1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
 
 Then start the `kg2cplover.rtx.ai` ec2 instance and run the following (with your branch name subbed in):
 ```
