@@ -52,7 +52,9 @@ Then update the default KG2 version in our new branch:
 1. Commit and push this change to your branch
 1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
 
-Then start the `kg2cplover.rtx.ai` ec2 instance and run the following (with your branch name/version number subbed in):
+Then pick an EC2 instance to serve this new Plover from. Generally we use `kg2cplover.rtx.ai`, but if that instance is already serving a different version of Plover that needs to remain live (i.e., it is being called by one of the RTX-KG2 instances), then you can use `kg2cplover2.rtx.ai`. The rest of these instructions assume you are using `kg2cplover.rtx.ai`.
+
+Start the Plover EC2 instance (this example uses `kg2cplover.rtx.ai`) and run the following (with your branch name/version number subbed in):
 ```
 ssh ubuntu@kg2cplover.rtx.ai
 cd PloverDB/
@@ -61,13 +63,15 @@ git checkout kg2.8.2c
 screen
 bash -x run.sh ploverimage2.8.2 plovercontainer2.8.2 "sudo docker"
 ```
-The build will take around 50 minutes to finish. 
+The build should take around 50 minutes to finish.
 
 After it's done, verify the new Plover service is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
 ```
 cd PloverDB/
 pytest -v test/test.py --endpoint http://kg2cplover.rtx.ai:9990
 ```
+(NOTE: If you loaded Plover onto the `kg2cplover2.rtx.ai` instance, use this endpoint URL instead: http://kg2cplover2.rtx.ai:9990)
+
 Note that sometimes tests need to be updated due to changes in the new KG2 version, though the majority of tests should pass. For any failing tests, ensure they're failing due to expected topological changes in the new KG2 version; if so, tweak them to get them passing again (via adjusting pinned curies, predicates, or whatever makes sense).
 
-When we're ready for the ITRB CI Plover instance to be running this new KG2 version, merge your branch into `main`. This should automatically deploy to the ITRB CI Plover. Ping Kanna and/or Pouyan in Slack to update the ITRB Test and Prod Plovers.
+When we're ready for the ITRB CI Plover instance to be running this new KG2 version, merge your branch into `main`. This should automatically deploy to the ITRB CI Plover (allow about an hour for it to rebuild). Ping Kanna and/or Pouyan in Slack to update the ITRB Test and Prod Plovers.
