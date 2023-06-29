@@ -42,7 +42,7 @@ At this point, once Plover has finished loading indexes, `/kg2` and `/kg2beta` s
 
 _(Note: This example is for KG2.8.2, but the steps should be analogous for future KG2 versions.)_
 
-First create a new branch in the PloverDB repo for this KG2 version - we'll name ours `kg2.8.2c` for this example:
+### Create a new branch in the PloverDB repo for this KG2 version - we'll name ours `kg2.8.2c` for this example:
 ```
 git checkout -b kg2.8.2c
 ```
@@ -67,7 +67,18 @@ gunzip --list kg2c_lite_2.8.3.json.gz
 ```
 if you get an error, check to see if your gzipped file maybe contains HTML from a 404 error.
 
-Then update the default KG2 version in our new branch:
+### About `kg2webhost.rtx.ai`
+
+The `kg2webhost.rtx.ai` system 
+is a `t2.micro` instance (Ubuntu 20.04 AMI) running in the `us-east-1` AWS region (Virginia).
+Currently, Amy, Sundar, and Steve have RSA public keys installed to be able to ssh in. It has nginx
+installed and the DocumentRoot directory is `/var/www/kg2webhost` (owned by user `ubuntu`). AWS CLI
+is installed and configured for user `ubuntu` in the directory `/home/ubuntu/venv/bin/aws` 
+(note, that AWS CLI installation is configured to have default region of `us-west-2`, since
+that is where our main KG2 S3 bucket is located).
+
+### Update the default KG2 version in our new branch:
+
 1. In `app/kg_config.json`, change `"kg2c_lite_2.8.0.json.gz"` to `"kg2c_lite_2.8.2.json.gz"`, or whatever exactly the new KG2c JSON file is called in the new KG2c lite JSON file that you are hosting in [translator-lfs-artifacts repo](https://github.com/ncats/translator-lfs-artifacts/tree/main/files) and in `kg2webhost.rtx.ai`.
 1. Commit and push this change to your branch
 1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
