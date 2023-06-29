@@ -78,7 +78,8 @@ is installed and configured for user `ubuntu` in the directory `/home/ubuntu/ven
 (note, that AWS CLI installation is configured to have default region of `us-west-2`, since
 that is where our main KG2 S3 bucket is located). Nginx is configured with HTTPS in this instance,
 with the SSL certificate being managed by certbot. The crontab for renewing the cert is located in
-`/etc/cron.d/certbot`.
+`/etc/cron.d/certbot`. Currently, this nginx webserver is only used for hosting `kg2c_lite_2.X.X.json.gz`
+so that the PloverDB `plover.py` module can `curl` in the file at app start-up.
 
 ### Update the default KG2 version in our new branch:
 
