@@ -70,7 +70,8 @@ if you get an error, check to see if your gzipped file maybe contains HTML from 
 ### About `kg2webhost.rtx.ai`
 
 The `kg2webhost.rtx.ai` system 
-is a `t2.micro` instance (Ubuntu 20.04 AMI) running in the `us-east-1` AWS region (Virginia).
+is a `t2.micro` instance (Ubuntu 20.04 AMI) running in the `us-east-1` AWS region (Virginia), with
+200 GiB of EBS storage.
 Currently, Amy, Sundar, and Steve have RSA public keys installed to be able to ssh in. It has nginx
 installed and the DocumentRoot directory is `/var/www/kg2webhost` (owned by user `ubuntu`). AWS CLI
 is installed and configured for user `ubuntu` in the directory `/home/ubuntu/venv/bin/aws` 
