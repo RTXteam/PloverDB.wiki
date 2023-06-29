@@ -76,7 +76,9 @@ Currently, Amy, Sundar, and Steve have RSA public keys installed to be able to s
 installed and the DocumentRoot directory is `/var/www/kg2webhost` (owned by user `ubuntu`). AWS CLI
 is installed and configured for user `ubuntu` in the directory `/home/ubuntu/venv/bin/aws` 
 (note, that AWS CLI installation is configured to have default region of `us-west-2`, since
-that is where our main KG2 S3 bucket is located).
+that is where our main KG2 S3 bucket is located). Nginx is configured with HTTPS in this instance,
+with the SSL certificate being managed by certbot. The crontab for renewing the cert is located in
+`/etc/cron.d/certbot`.
 
 ### Update the default KG2 version in our new branch:
 
