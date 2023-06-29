@@ -47,8 +47,28 @@ First create a new branch in the PloverDB repo for this KG2 version - we'll name
 git checkout -b kg2.8.2c
 ```
 
+### Copy the new KG2c lite JSON file into the webroot directory on kg2webhost.rtx.ai
+1. Log into `kg2webhost.rtx.ai` using ssh:
+```
+ssh ubuntu@kg2webhost.rtx.ai
+```
+(if you have not done this before, someone with ssh access to that instance will need to add your ssh public key to the `authorized_keys` file for the user `ubuntu` on that system, before you can ssh in).
+
+2. Copy the KG2c file, and in the process rename it with the new version number, into the webroot directory:
+```
+aws s3 cp s3://rtx-kg2/kg2c_lite.json.gz ./nginx-document-root/kg2c_lite_2.8.3.json.gz
+```
+where "2.8.3" represents the new KG2c version number that you are aiming to deploy in PloverDB.
+
+3. From your laptop, do a test download of KG2c from `kg2webhost.rtx.ai`
+```
+curl https://kg2webhost.rtx.ai/kg2c_lite_2.8.3.json.gz -o kg2c_lite_2.8.3.json.gz
+gunzip --list kg2c_lite_2.8.3.json.gz
+```
+if you get an error, check to see if your gzipped file maybe contains HTML from a 404 error.
+
 Then update the default KG2 version in our new branch:
-1. In `app/kg_config.json`, change `"kg2c_lite_2.8.0.json.gz"` to `"kg2c_lite_2.8.2.json.gz"`, or whatever exactly the new KG2c JSON file is called in the [translator-lfs-artifacts repo](https://github.com/ncats/translator-lfs-artifacts/tree/main/files).
+1. In `app/kg_config.json`, change `"kg2c_lite_2.8.0.json.gz"` to `"kg2c_lite_2.8.2.json.gz"`, or whatever exactly the new KG2c JSON file is called in the new KG2c lite JSON file that you are hosting in [translator-lfs-artifacts repo](https://github.com/ncats/translator-lfs-artifacts/tree/main/files) and in `kg2webhost.rtx.ai`.
 1. Commit and push this change to your branch
 1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
 
