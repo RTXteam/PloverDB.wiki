@@ -91,6 +91,8 @@ Then pick an EC2 instance to serve this new Plover from. Generally we use `kg2cp
 
 ![Screen Shot 2023-06-14 at 10 34 50 AM](https://github.com/RTXteam/PloverDB/assets/49423686/a649493b-ad44-4a1e-9850-ddd7150cf164)
 
+We usually deploy an updated PloverDB into one of our team's self-hosted PloverDB instances in EC2 first, and then once we have a completely working RTX-KG2 KP and ARAX based on the updated (self-hosted) PloverDB, we will eventually merge the updated PloverDB code into `master` which will trigger deployment into ITRB CI.
+
 Start the Plover EC2 instance (this example uses `kg2cplover.rtx.ai`) and run the following (with your branch name/version number subbed in):
 ```
 ssh ubuntu@kg2cplover.rtx.ai
