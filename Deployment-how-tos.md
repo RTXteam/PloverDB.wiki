@@ -110,7 +110,7 @@ The build should take around 50 minutes to finish.
 After it's done, verify the new Plover service is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
 ```
 cd PloverDB/
-pytest -v test/test.py --endpoint https://kg2cplover.rtx.ai:9990
+pytest -v test/test_kg2c.py --endpoint https://kg2cplover.rtx.ai:9990
 ```
 (NOTE: If you loaded Plover onto the `kg2cplover2.rtx.ai` instance, use this endpoint URL instead: http://kg2cplover2.rtx.ai:9990)
 
