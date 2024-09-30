@@ -1,12 +1,12 @@
 ## To start our Plover instance when ITRB's Plover is down
 
-_(Note: This example is for KG2.7.4, but the steps should be analogous for future KG2 versions.)_
+_(Note: This example is for KG2.10.0, but the steps should be analogous for future KG2 versions.)_
 
 Start the `kg2cplover.rtx.ai` ec2 instance and run the following:
 ```
 ssh ubuntu@kg2cplover.rtx.ai
 cd PloverDB/
-sudo docker start plovercontainer2.7.4
+sudo docker start plovercontainer2.10.0
 ```
 If the above gave some sort of error, instead try this:
 ```
