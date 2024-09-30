@@ -30,7 +30,7 @@ running "unix_signal:15 gracefully_kill_them_all" (master-start)...
 ```
 While you're waiting for the above command to finish, you can point the ARAX code to this Plover instead of the ITRB Plover:
 
-1. Change all three Plover URLs in the "plover" slot of `RTX/code/config_dbs.json` to this Plover endpoint (`http://kg2cplover.rtx.ai:9990`)
+1. Change all three Plover URLs in the "plover" slot of `RTX/code/config_kg2c.json` to this Plover endpoint (`https://kg2cplover.rtx.ai:9990`)
 2. Push that change to `master`
 3. Roll `master` out to the `/kg2` and `/kg2beta` endpoints on arax.ncats.io
 
