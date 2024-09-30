@@ -10,13 +10,13 @@ sudo docker start plovercontainer2.7.4
 ```
 If the above gave some sort of error, instead try this:
 ```
-sudo docker stop plovercontainer2.7.4
-sudo docker rm plovercontainer2.7.4
-sudo docker run -d --name plovercontainer2.7.4 -p 9990:80 ploverimage2.7.4
+sudo docker stop plovercontainer2.10.0
+sudo docker rm plovercontainer2.10.0
+sudo docker run -d --name plovercontainer2.10.0 -p 9990:80 ploverimage2.10.0
 ```
 Wait about 5 minutes for the indexes to finish loading. You can check the logs with:
 ```
-sudo docker logs plovercontainer2.7.4
+sudo docker logs plovercontainer2.10.0
 ```
 When it's ready the last few lines of the log should look something like this:
 ```
@@ -40,11 +40,11 @@ At this point, once Plover has finished loading indexes, `/kg2` and `/kg2beta` s
 
 ## To build Plover from a new KG2 version
 
-_(Note: This example is for KG2.8.2, but the steps should be analogous for future KG2 versions.)_
+_(Note: This example is for KG2.10.0, but the steps should be analogous for future KG2 versions.)_
 
-### Create a new branch in the PloverDB repo for this KG2 version - we'll name ours `kg2.8.2c` for this example:
+### Create a new branch in the PloverDB repo for this KG2 version - we'll name ours `kg2.10.0c` for this example:
 ```
-git checkout -b kg2.8.2c
+git checkout -b kg2.10.0c
 ```
 
 ### Copy the new KG2c lite JSON file into the webroot directory on kg2webhost.rtx.ai
@@ -56,14 +56,14 @@ ssh ubuntu@kg2webhost.rtx.ai
 
 2. Copy the KG2c file, and in the process rename it with the new version number, into the webroot directory:
 ```
-aws s3 cp s3://rtx-kg2/kg2c_lite.json.gz ./nginx-document-root/kg2c_lite_2.8.3.json.gz
+aws s3 cp s3://rtx-kg2/kg2c_lite.json.gz ./nginx-document-root/kg2c_lite_2.10.0.json.gz
 ```
-where "2.8.3" represents the new KG2c version number that you are aiming to deploy in PloverDB.
+where "2.10.0" represents the new KG2c version number that you are aiming to deploy in PloverDB.
 
 3. From your laptop, do a test download of KG2c from `kg2webhost.rtx.ai`
 ```
-curl https://kg2webhost.rtx.ai/kg2c_lite_2.8.3.json.gz -o kg2c_lite_2.8.3.json.gz
-gunzip --list kg2c_lite_2.8.3.json.gz
+curl https://kg2webhost.rtx.ai/kg2c_lite_2.10.0.json.gz -o kg2c_lite_2.10.0.json.gz
+gunzip --list kg2c_lite_2.10.0.json.gz
 ```
 if you get an error, check to see if your gzipped file maybe contains HTML from a 404 error.
 
@@ -83,7 +83,10 @@ so that the PloverDB `plover.py` module can `curl` in the file at app start-up.
 
 ### Update the default KG2 version in our new branch:
 
-1. In `app/kg_config.json`, change `"kg2c_lite_2.8.0.json.gz"` to `"kg2c_lite_2.8.2.json.gz"`, or whatever exactly the new KG2c JSON file is called in the new KG2c lite JSON file that you are hosting in [translator-lfs-artifacts repo](https://github.com/ncats/translator-lfs-artifacts/tree/main/files) and in `kg2webhost.rtx.ai`.
+1. In `app/config_kg2c.json`, change
+    - `"nodes_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-nodes.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-nodes.jsonl.gz"`, or whatever exactly the new KG2c JSON file is called in the new KG2c lite JSON file that you are hosting in `kg2webhost.rtx.ai`.
+     - `"edges_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-edges.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-edges.jsonl.gz"`, or whatever exactly the new KG2c JSON file is called in the new KG2c lite JSON file that you are hosting in `kg2webhost.rtx.ai`.
+ 
 1. Commit and push this change to your branch
 1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
 
@@ -98,16 +101,16 @@ Start the Plover EC2 instance (this example uses `kg2cplover.rtx.ai`) and run th
 ssh ubuntu@kg2cplover.rtx.ai
 cd PloverDB/
 git fetch
-git checkout kg2.8.2c
+git checkout kg2.10.0c
 screen
-bash -x run.sh ploverimage2.8.2 plovercontainer2.8.2 "sudo docker"
+bash -x run.sh ploverimage2.10.0 plovercontainer2.10.0 "sudo docker"
 ```
 The build should take around 50 minutes to finish.
 
 After it's done, verify the new Plover service is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
 ```
 cd PloverDB/
-pytest -v test/test.py --endpoint http://kg2cplover.rtx.ai:9990
+pytest -v test/test.py --endpoint https://kg2cplover.rtx.ai:9990
 ```
 (NOTE: If you loaded Plover onto the `kg2cplover2.rtx.ai` instance, use this endpoint URL instead: http://kg2cplover2.rtx.ai:9990)
 
