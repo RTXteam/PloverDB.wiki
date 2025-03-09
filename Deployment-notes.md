@@ -135,7 +135,9 @@ pyenv activate plover
 fastapi run rebuild_main.py
 ```
 
-We also have a very small pytest suite you can use to test the Multiomics Plover service. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
+## To test the Multiomics Plover
+
+We have a very small pytest suite you can use to test the Multiomics Plover service. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
 ```
 cd PloverDB/test/
 git checkout multiomics
