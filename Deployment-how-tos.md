@@ -45,30 +45,50 @@ You can test this by running the 'Example 1' acetaminophen query in the ARAX UI,
 
 _(Note: This example is for KG2.10.0, but the steps should be analogous for future KG2 versions.)_
 
-### Create a new branch in the PloverDB repo for this KG2 version - we'll name ours `kg2.10.0c` for this example:
+### Create a new branch in the PloverDB repo for this KG2 version
+
+We'll name ours `kg2.10.0c` for this example:
 ```
 git checkout -b kg2.10.0c
 ```
 
-### Copy the new KG2c lite JSON file into the webroot directory on kg2webhost.rtx.ai
-1. Log into `kg2webhost.rtx.ai` using ssh:
-```
-ssh ubuntu@kg2webhost.rtx.ai
-```
-(if you have not done this before, someone with ssh access to that instance will need to add your ssh public key to the `authorized_keys` file for the user `ubuntu` on that system, before you can ssh in).
+### Update the default KG2 version in our new branch
 
-2. Copy the KG2c file, and in the process rename it with the new version number, into the webroot directory:
-```
-aws s3 cp s3://rtx-kg2/kg2c_lite.json.gz ./nginx-document-root/kg2c_lite_2.10.0.json.gz
-```
-where "2.10.0" represents the new KG2c version number that you are aiming to deploy in PloverDB.
+The KG2c files that Plover needs are automatically uploaded to kg2webhost.rtx.ai during the KG2c build; all you need to do is tell Plover to use the new versions of those files, with these steps:
 
-3. From your laptop, do a test download of KG2c from `kg2webhost.rtx.ai`
+1. In `app/config.json`, change
+    - `"nodes_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-nodes.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-nodes.jsonl.gz"`, or whatever exactly the new KG2c JSON Lines nodes file is called on `kg2webhost.rtx.ai`.
+     - `"edges_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-edges.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-edges.jsonl.gz"`, or whatever exactly the new KG2c JSON Lines edges file is called on `kg2webhost.rtx.ai`.
+1. Commit and push this change to your branch
+1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
+
+### Start Plover on a host instance
+
+Then pick an EC2 instance to serve this new Plover from. Generally we use `kg2cplover.rtx.ai`, but if that instance is already serving a different version of Plover that needs to remain live (i.e., it is being called by one of the RTX-KG2 instances), then you can use `kg2cplover3.rtx.ai`. Note that you can tell which Plover a given KG2 instance is using by going to its /code_version endpoint (e.g., [https://kg2cplover.rtx.ai:9990/code_version](https://kg2cplover.rtx.ai:9990/code_version) or [https://kg2cplover3.rtx.ai:9990/code_version](https://kg2cplover3.rtx.ai:9990/code_version).
+
+We usually deploy an updated PloverDB into one of our team's self-hosted PloverDB instances in EC2 first, and then once we have a completely working RTX-KG2 KP and ARAX based on the updated (self-hosted) PloverDB, we will eventually merge the updated PloverDB code into `main` which will trigger auto-deployment into ITRB CI.
+
+Start the Plover EC2 instance (this example uses `kg2cplover.rtx.ai`) and run the following (with your branch name/version number subbed in):
 ```
-curl https://kg2webhost.rtx.ai/kg2c_lite_2.10.0.json.gz -o kg2c_lite_2.10.0.json.gz
-gunzip --list kg2c_lite_2.10.0.json.gz
+ssh ubuntu@kg2cplover.rtx.ai
+cd PloverDB/
+git fetch
+git checkout kg2.10.0c
+screen
+bash -x run.sh
 ```
-if you get an error, check to see if your gzipped file maybe contains HTML from a 404 error.
+The build should take around 1 hour to finish.
+
+After it's done, verify the new Plover service is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
+```
+cd PloverDB/
+pytest -v test/test_kg2c.py --endpoint https://kg2cplover.rtx.ai:9990
+```
+(NOTE: If you loaded Plover onto the `kg2cplover3.rtx.ai` instance, use this endpoint URL instead: https://kg2cplover3.rtx.ai:9990)
+
+Note that sometimes tests need to be updated due to changes in the new KG2 version, though the majority of tests should pass. For any failing tests, ensure they're failing due to expected topological changes in the new KG2 version; if so, tweak them to get them passing again (via adjusting pinned curies, predicates, or whatever makes sense).
+
+When we're ready for the ITRB CI Plover instance to be running this new KG2 version, merge your branch into `main`. This should automatically deploy to the ITRB CI Plover (allow about an hour for it to rebuild). Ping Kanna and/or Pouyan in Slack to update the ITRB Test and Prod Plovers.
 
 ### About `kg2webhost.rtx.ai`
 
@@ -83,40 +103,3 @@ that is where our main KG2 S3 bucket is located). Nginx is configured with HTTPS
 with the SSL certificate being managed by certbot. The crontab for renewing the cert is located in
 `/etc/cron.d/certbot`. Currently, this nginx webserver is only used for hosting `kg2c_lite_2.X.X.json.gz`
 so that the PloverDB `plover.py` module can `curl` in the file at app start-up.
-
-### Update the default KG2 version in our new branch:
-
-1. In `app/config_kg2c.json`, change
-    - `"nodes_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-nodes.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-nodes.jsonl.gz"`, or whatever exactly the new KG2c JSON file is called in the new KG2c lite JSON file that you are hosting in `kg2webhost.rtx.ai`.
-     - `"edges_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-edges.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-edges.jsonl.gz"`, or whatever exactly the new KG2c JSON file is called in the new KG2c lite JSON file that you are hosting in `kg2webhost.rtx.ai`.
- 
-1. Commit and push this change to your branch
-1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
-
-Then pick an EC2 instance to serve this new Plover from. Generally we use `kg2cplover.rtx.ai`, but if that instance is already serving a different version of Plover that needs to remain live (i.e., it is being called by one of the RTX-KG2 instances), then you can use `kg2cplover2.rtx.ai`. Note that you can tell which Plover a given KG2 instance is using by running a query in that KG2 UI and looking at the DEBUG log messages:
-
-![Screen Shot 2023-06-14 at 10 34 50 AM](https://github.com/RTXteam/PloverDB/assets/49423686/a649493b-ad44-4a1e-9850-ddd7150cf164)
-
-We usually deploy an updated PloverDB into one of our team's self-hosted PloverDB instances in EC2 first, and then once we have a completely working RTX-KG2 KP and ARAX based on the updated (self-hosted) PloverDB, we will eventually merge the updated PloverDB code into `master` which will trigger deployment into ITRB CI.
-
-Start the Plover EC2 instance (this example uses `kg2cplover.rtx.ai`) and run the following (with your branch name/version number subbed in):
-```
-ssh ubuntu@kg2cplover.rtx.ai
-cd PloverDB/
-git fetch
-git checkout kg2.10.0c
-screen
-bash -x run.sh ploverimage2.10.0 plovercontainer2.10.0 "sudo docker"
-```
-The build should take around 50 minutes to finish.
-
-After it's done, verify the new Plover service is working by running the test suite against it. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
-```
-cd PloverDB/
-pytest -v test/test_kg2c.py --endpoint https://kg2cplover.rtx.ai:9990
-```
-(NOTE: If you loaded Plover onto the `kg2cplover2.rtx.ai` instance, use this endpoint URL instead: http://kg2cplover2.rtx.ai:9990)
-
-Note that sometimes tests need to be updated due to changes in the new KG2 version, though the majority of tests should pass. For any failing tests, ensure they're failing due to expected topological changes in the new KG2 version; if so, tweak them to get them passing again (via adjusting pinned curies, predicates, or whatever makes sense).
-
-When we're ready for the ITRB CI Plover instance to be running this new KG2 version, merge your branch into `main`. This should automatically deploy to the ITRB CI Plover (allow about an hour for it to rebuild). Ping Kanna and/or Pouyan in Slack to update the ITRB Test and Prod Plovers.
