@@ -151,3 +151,9 @@ When doing dev work on PloverDB, I always make changes in the `dev` branch, and 
 Note that, ideally, KG2 would auto-deploy from a branch off of main called `kg2c` (instead of `main`, and then dev work could happen directly in `main`), but with ITRB's absence in the latest phase of Translator we haven't been able to configure this. So the KG2 ITRB CI Plover still currently tracks `main`.
 
 Note that there are a few files that exist in `main` that do not exist in the `multiomics` branch and vice versa: If you do dev work in the `dev` branch and only merge it as I outlined above, you shouldn't run into merge conflicts with these files. But if you use another branching strategy you may run into merge conflicts; basically just be sure to keep the KG2 and Multiomics JSON config files separate (i.e., `config.json` is the KG2 config file and only belongs in `main` (and `dev`, which was created off of `main`); the multiomics config files (`config_ctkp.json`, `config_dakp.json`, etc.) only belong in the `multiomics` branch. The same applies to the pytest files for each Plover - `/test/test_kg2c.py` belongs only in `main` and the Multiomics test files (`/test/test_ctkp.py`, `/test/test_dakp.py`, etc.) only belong in the `multiomics` branch. Again, if you follow the branching strategy laid out above, you shouldn't run into merge conflicts with these (they've already been sorted out).
+
+# Dev work flow
+
+When doing dev work I run PloverDB in Docker, using its `run.sh` script (i.e., `bash -x run.sh`). I will often put test JSON Lines nodes/edges files into `PloverDB/app/` locally and then list those files' names under the `nodes_file` and `edges_file` slots in the config file; this spares Plover from downloading graph files, which saves some time, and also lets you use whatever test files you'd like.
+
+See the README for some notes on debugging.
