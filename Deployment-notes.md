@@ -142,7 +142,7 @@ git pull origin multiomics
 pytest -v --endpoint https://multiomics.rtx.ai:9990
 ```
 
-# Branching strategy and ITRB
+# Branching strategy and ITRB deployments
 
 Currently the RTX-KG2 Plover is built from (or in a branch off of) `main`, and the Multiomics Plover is built from the `multiomics` branch.
 
