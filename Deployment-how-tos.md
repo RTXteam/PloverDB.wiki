@@ -90,7 +90,7 @@ Note that sometimes tests need to be updated due to changes in the new KG2 versi
 
 When we're ready for the ITRB CI Plover instance to be running this new KG2 version, merge your branch into `main`. This should automatically deploy to the ITRB CI Plover (allow about an hour for it to rebuild). Ping Kanna and/or Pouyan in Slack to update the ITRB Test and Prod Plovers.
 
-### About `kg2webhost.rtx.ai`
+## About `kg2webhost.rtx.ai`
 
 The `kg2webhost.rtx.ai` system 
 is a `t2.micro` instance (Ubuntu 20.04 AMI) running in the `us-east-1` AWS region (Virginia), with
