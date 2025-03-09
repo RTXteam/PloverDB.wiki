@@ -1,3 +1,5 @@
+# RTX-KG2c dev/ops notes
+
 ## To start our Plover instance when ITRB's Plover is down
 
 Start the `kg2cplover.rtx.ai` ec2 instance and run the following (should take about 10 minutes):
@@ -103,3 +105,7 @@ that is where our main KG2 S3 bucket is located). Nginx is configured with HTTPS
 with the SSL certificate being managed by certbot. The crontab for renewing the cert is located in
 `/etc/cron.d/certbot`. Currently, this nginx webserver is only used for hosting the KG2c JSON Lines files
 so that the PloverDB `plover.py` module can `curl` in the file at app start-up.
+
+# Multiomics dev/ops notes
+
+TODO
