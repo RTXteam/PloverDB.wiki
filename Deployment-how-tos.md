@@ -108,4 +108,36 @@ so that the PloverDB `plover.py` module can `curl` in the file at app start-up.
 
 # Multiomics dev/ops notes
 
-TODO
+The Multiomics KPs are hosted in PloverDB on the multiomics.rtx.ai instance (for 'development' maturity), using the `multiomics` branch in the PloverDB repo. Commits to the `multiomics` branch are automatically deployed to the ITRB CI Multiomics Plover. 
+
+## To restart the Multiomics Plover
+
+If you want to restart the Multiomics Plover service, say after the multiomics.rtx.ai EC2 instance has been rebooted, log into the host instance with:
+```
+ssh ubuntu@multiomics.rtx.ai
+```
+And then run the following commands:
+```
+cd PloverDB
+git checkout multiomics
+git pull origin multiomics
+bash -x run.sh
+```
+This will build and start the Plover service, which should be ready to use within about five minutes. 
+
+On multiomics.rtx.ai, the built-in Plover remote rebuild server should always be running as well. You can start that with these commands:
+```
+cd PloverDB
+screen
+pyenv activate plover
+fastapi run rebuild_main.py
+```
+You can verify the service is running by going to https://multiomics.rtx.ai:9990/code_version and https://multiomics.rtx.ai:9990/logs in your browser. 
+
+We have a very small pytest suite you can use to test the service. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
+```
+cd PloverDB/test/
+git checkout multiomics
+git pull origin multiomics
+pytest -v --endpoint https://multiomics.rtx.ai:9990
+```
