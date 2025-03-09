@@ -146,13 +146,13 @@ pytest -v --endpoint https://multiomics.rtx.ai:9990
 
 Currently the RTX-KG2 Plover is built from (or in a branch off of) `main`, and the Multiomics Plover is built from the `multiomics` branch.
 
+Importantly, for both the KG2 Plover and the Multiomics Plover, ITRB is set up so that the CI instance tracks the relevant branch (i.e., `main` and `multiomics`, respectively); **to deploy to Test/Prod**, we request a deployment from ITRB (in slack), who will then roll out the current CI build to the Test/Prod ITRB instances (meaning, Plover does not have separate branches for test/prod deployments).
+
 When doing dev work on PloverDB, I always make changes in the `dev` branch, and then merge `dev` into `main` when I'm ready to deploy those changes to the RTX-KG2 Plover, and merge `dev` into `multiomics` when I'm ready to deploy those changes to the Multiomics Plover. Always be sure to do full test builds (using `bash -x run.sh`) and run pytests prior to pushing those merges, as both of those branches auto-deploy to ITRB CI instances.
 
 Note that, ideally, KG2 would auto-deploy from a branch off of main called `kg2c` (instead of `main`, and then dev work could happen directly in `main`), but with ITRB's absence in the latest phase of Translator we haven't been able to configure this. So the KG2 ITRB CI Plover still currently tracks `main`.
 
 Note that there are a few files that exist in `main` that do not exist in the `multiomics` branch and vice versa: If you do dev work in the `dev` branch and only merge it as I outlined above, you shouldn't run into merge conflicts with these files. But if you use another branching strategy you may run into merge conflicts; basically just be sure to keep the KG2 and Multiomics JSON config files separate (i.e., `config.json` is the KG2 config file and only belongs in `main` (and `dev`, which was created off of `main`); the multiomics config files (`config_ctkp.json`, `config_dakp.json`, etc.) only belong in the `multiomics` branch. The same applies to the pytest files for each Plover - `/test/test_kg2c.py` belongs only in `main` and the Multiomics test files (`/test/test_ctkp.py`, `/test/test_dakp.py`, etc.) only belong in the `multiomics` branch. Again, if you follow the branching strategy laid out above, you shouldn't run into merge conflicts with these (they've already been sorted out).
-
-Importantly, for both the KG2 Plover and the Multiomics Plover, ITRB is set up so that the CI instance tracks the relevant branch (i.e., `main` and `multiomics`, respectively); **to deploy to Test/Prod**, we request a deployment from ITRB (in slack), who will then roll out the current CI build to the Test/Prod ITRB instances (meaning, Plover does not have separate branches for test/prod deployments).
 
 # Dev work flow
 
