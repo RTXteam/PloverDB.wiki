@@ -108,7 +108,7 @@ so that the PloverDB `plover.py` module can `curl` in the file at app start-up.
 
 # Multiomics dev/ops notes
 
-The Multiomics KPs are hosted in PloverDB on the multiomics.rtx.ai instance (for 'development' maturity), using the `multiomics` branch in the PloverDB repo. Commits to the `multiomics` branch are automatically deployed to the ITRB CI Multiomics Plover. 
+The Multiomics KPs are hosted in a single PloverDB application on the multiomics.rtx.ai instance (for 'development' maturity), using the `multiomics` branch in the PloverDB repo. Commits to the `multiomics` branch are automatically deployed to the ITRB CI Multiomics Plover. 
 
 ## To restart the Multiomics Plover
 
