@@ -125,6 +125,8 @@ bash -x run.sh
 ```
 This will build and start the Plover service, which should be ready to use within about five minutes. 
 
+You can verify that the service is running by going to https://multiomics.rtx.ai:9990/code_version and https://multiomics.rtx.ai:9990/logs in your browser.
+
 On multiomics.rtx.ai, the built-in Plover remote rebuild server should always be running as well. You can start that with these commands:
 ```
 cd PloverDB
@@ -132,9 +134,8 @@ screen
 pyenv activate plover
 fastapi run rebuild_main.py
 ```
-You can verify the service is running by going to https://multiomics.rtx.ai:9990/code_version and https://multiomics.rtx.ai:9990/logs in your browser. 
 
-We have a very small pytest suite you can use to test the service. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
+We also have a very small pytest suite you can use to test the Multiomics Plover service. From your own machine (assuming you have cloned the `PloverDB` repo and done `pip install -r requirements.txt`):
 ```
 cd PloverDB/test/
 git checkout multiomics
