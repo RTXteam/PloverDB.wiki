@@ -95,11 +95,11 @@ When we're ready for the ITRB CI Plover instance to be running this new KG2 vers
 The `kg2webhost.rtx.ai` system 
 is a `t2.micro` instance (Ubuntu 20.04 AMI) running in the `us-east-1` AWS region (Virginia), with
 200 GiB of EBS storage.
-Currently, Amy, Sundar, and Steve have RSA public keys installed to be able to ssh in. It has nginx
+Currently, Amy, Sundar, Adil, and Steve have RSA public keys installed to be able to ssh in. It has nginx
 installed and the DocumentRoot directory is `/var/www/kg2webhost` (owned by user `ubuntu`). AWS CLI
 is installed and configured for user `ubuntu` in the directory `/home/ubuntu/venv/bin/aws` 
 (note, that AWS CLI installation is configured to have default region of `us-west-2`, since
 that is where our main KG2 S3 bucket is located). Nginx is configured with HTTPS in this instance,
 with the SSL certificate being managed by certbot. The crontab for renewing the cert is located in
-`/etc/cron.d/certbot`. Currently, this nginx webserver is only used for hosting `kg2c_lite_2.X.X.json.gz`
+`/etc/cron.d/certbot`. Currently, this nginx webserver is only used for hosting the KG2c JSON Lines files
 so that the PloverDB `plover.py` module can `curl` in the file at app start-up.
