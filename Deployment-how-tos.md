@@ -1,6 +1,6 @@
 # RTX-KG2c dev/ops notes
 
-## To start our Plover instance when ITRB's Plover is down
+## To start a KG2 Plover instance when ITRB's KG2 Plover is down
 
 Start the `kg2cplover.rtx.ai` ec2 instance and run the following (should take about 10 minutes):
 ```
