@@ -1,24 +1,20 @@
 ## To start our Plover instance when ITRB's Plover is down
 
-_(Note: This example is for KG2.10.0, but the steps should be analogous for future KG2 versions.)_
-
-Start the `kg2cplover.rtx.ai` ec2 instance and run the following:
+Start the `kg2cplover.rtx.ai` ec2 instance and run the following (should take about 10 minutes):
 ```
 ssh ubuntu@kg2cplover.rtx.ai
 cd PloverDB/
-sudo docker start plovercontainer2.10.0
+sudo docker start plovercontainer
 ```
-If the above gave some sort of error, instead try this:
+This should take about 10 minutes to complete; while you're waiting, you can check the logs with `sudo docker logs plovercontainer`, or by going to [https://kg2cplover.rtx.ai:9990/logs](https://kg2cplover.rtx.ai:9990/logs) in your browser. You can check **which KG2 version** Plover is running by going to [https://kg2cplover.rtx.ai:9990/code_version](https://kg2cplover.rtx.ai:9990/code_version) in your browser.
+
+If the above `sudo docker start` command gave some sort of error, instead try doing a rebuild (should take about 1 hour):
 ```
-sudo docker stop plovercontainer2.10.0
-sudo docker rm plovercontainer2.10.0
-sudo docker run -d --name plovercontainer2.10.0 -p 9990:80 ploverimage2.10.0
+screen
+cd PloverDB/
+bash -x run.sh
 ```
-Wait about 5 minutes for the indexes to finish loading. You can check the logs with:
-```
-sudo docker logs plovercontainer2.10.0
-```
-When it's ready the last few lines of the log should look something like this:
+When it's ready, the last few lines of the log should look something like this:
 ```
 2022-03-02 00:25:58,807 INFO: Indexes are fully loaded! Took 5.27 minutes.
 WSGI app 0 (mountpoint='') ready in 317 seconds on interpreter 0x pid: 11 (default app)
@@ -28,13 +24,20 @@ spawned uWSGI worker 1 (pid: 14, cores: 1)
 spawned uWSGI worker 2 (pid: 15, cores: 1)
 running "unix_signal:15 gracefully_kill_them_all" (master-start)...
 ```
-While you're waiting for the above command to finish, you can point the ARAX code to this Plover instead of the ITRB Plover:
 
-1. Change all three Plover URLs in the "plover" slot of `RTX/code/config_kg2c.json` to this Plover endpoint (`https://kg2cplover.rtx.ai:9990`)
+While you're waiting for the above command to finish, point the ARAX code to this Plover instead of the ITRB Plover(s):
+
+1. Change the necessary KG2 URL(s) under the `servers` slot in `RTX/code/UI/OpenAPI/specifications/export/KG2/1.5.0/openapi.yaml` to this Plover endpoint (i.e., `https://kg2cplover.rtx.ai:9990`).
+    1. The maturity level(s) you should edit here depends on which ITRB server is down; usually it's CI, in which case you would change the `development` and `staging` maturity level server `url`s to `https://kg2cplover.rtx.ai:9990`.
 2. Push that change to `master`
-3. Roll `master` out to the `/kg2` and `/kg2beta` endpoints on arax.ncats.io
+3. Roll `master` out to the relevant ARAX endpoints on arax.ncats.io (can ask Eric Deutsch to do this)
+    1. This step is necessary because ARAX pulls the KG2 URL to use directly from its local copy of this file
+4. Ask Eric Deutsch to trigger a refresh of our KG2 SmartAPI registration, so that it pulls the change you made to KG2 `openapi.yaml`
+    1. This makes it so that _other_ reasoning agents will use the Plover you just started (https://kg2cplover.rtx.ai:9990) when querying KG2
 
-At this point, once Plover has finished loading indexes, `/kg2` and `/kg2beta` should be running normally again.
+At this point, once Plover has finished starting up and loading indexes, ARAX should successfully get back answers from KG2 when answering queries. 
+
+You can test this by running the 'Example 1' acetaminophen query in the ARAX UI, and verifying in the KP table that KG2 successfully returned answers. Note that arax.ncats.io is CI/`staging` maturity, and the other ARAX endpoints (e.g., arax.ncats.io/beta) are `dev` maturity (all ARAX endpoints query the KG2 endpoint that has the same maturity).
 
 
 
