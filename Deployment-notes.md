@@ -61,8 +61,9 @@ The KG2c files that Plover needs are automatically uploaded to kg2webhost.rtx.ai
 1. In `app/config.json`, change
     - `"nodes_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-nodes.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-nodes.jsonl.gz"`, or whatever exactly the new KG2c JSON Lines nodes file is called on `kg2webhost.rtx.ai`.
      - `"edges_file": "https://kg2webhost.rtx.ai/kg2c-2.10.0-v1.0-edges.jsonl.gz"` to `"https://kg2webhost.rtx.ai/kg2c-2.10.1-v1.0-edges.jsonl.gz"`, or whatever exactly the new KG2c JSON Lines edges file is called on `kg2webhost.rtx.ai`.
-1. Commit and push this change to your branch
-1. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
+     - Update the biolink version to match the version of the above `kg2c` files. 
+2. Commit and push this change to your branch
+3. Make any other Plover code changes that this new KG2 version necessitates in your branch (usually only needed if KG2's core schema changed)
 
 ### Start Plover on a host instance
 
