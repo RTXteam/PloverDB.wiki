@@ -163,3 +163,15 @@ Note that there are a few files that exist in `main` that do not exist in the `m
 When doing dev work I run PloverDB in Docker, using its `run.sh` script (i.e., `bash -x run.sh`). I will often put test JSON Lines nodes/edges files into `PloverDB/app/` locally and then list those files' names under the `nodes_file` and `edges_file` slots in the config file; this spares Plover from downloading graph files, which saves some time, and also lets you use whatever test files you'd like.
 
 See the README for some notes on debugging.
+
+# How to test an updated `plover.py` (on `kg2cplover.rtx.ai`) without rebuilding the PloverDB indexes
+Assuming you have an updated `plover.py` file locally on your dev workstation, you would do something like this:
+```
+scp plover.py ubuntu@kg2cplover.rtx.ai
+ssh ubuntu@kg2cplover.rtx.ai
+sudo docker cp plover.py plovercontainer:/app/app/plover.py
+sudo docker stop plovercontainer
+sudo docker start plovercontainer
+sudo docker exec plovercontainer tail -f /var/log/ploverdb.log
+```
+and wait for the log messages to indicate that it is finished restarting and loading the indexes from the pickle files.
